@@ -66,4 +66,20 @@ public class HomeController {
                 .build();
     }
 
+    //TEST delete later
+     @GetMapping(value = "test/{id}")
+    public ResponseEntity<Object> getUrl(@PathVariable final String test)  {
+        String originalURL = urlServiceIntf.getLongURLFromID(id);
+        if(!StringUtils.contains(originalURL, HTTP)){
+            originalURL = "http://" + originalURL;
+        }
+        if (StringUtils.isEmpty(originalURL)) {
+            throw new ServiceNotFoundException("No Such key exists");
+        } else {
+            LOGGER.info("URL retrieved = {}", originalURL);
+        }
+        return ResponseEntity.status(HttpStatus.FOUND)
+                .location(URI.create(originalURL))
+                .build();
+    }
 }
